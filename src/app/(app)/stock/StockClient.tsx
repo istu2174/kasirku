@@ -309,7 +309,7 @@ function ModalPenyesuaian({
           </Field>
           {butuhApproval && (
             <div className="neu-in space-y-3 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Persetujuan Manager</p>
+              <p className="text-xs font-medium text-muted">Persetujuan Manager</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <Field label="Email Manager">
                   <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="off" />

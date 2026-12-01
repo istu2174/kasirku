@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --bg: #f3f4f8;
+  --bg: #f4f3f0;
   color-scheme: light;
 }
 
@@ -13,34 +13,30 @@ body {
 }
 
 body {
-  background:
-    radial-gradient(1200px 600px at 100% -10%, rgba(24, 24, 27, 0.035), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(24, 24, 27, 0.025), transparent 60%),
-    var(--bg);
-  background-attachment: fixed;
-  color: #1c1c1f;
+  background: var(--bg);
+  color: #18181b;
   -webkit-font-smoothing: antialiased;
 }
 
 @layer components {
-  /* Permukaan timbul (raised) */
+  /* Kartu: permukaan putih flat, garis 1px (nama lama dipertahankan) */
   .neu {
-    @apply rounded-3xl bg-base-800 shadow-neu;
+    @apply rounded-2xl bg-white shadow-neu;
   }
-  /* Permukaan tenggelam (pressed / input) */
+  /* Area tenggelam: isian lembut untuk empty state & blok info */
   .neu-in {
-    @apply rounded-2xl bg-base-800 shadow-neu-in;
+    @apply rounded-xl bg-base-700 shadow-neu-in;
   }
-  /* Teks gradasi hitam halus untuk judul & angka penting */
+  /* Dulu teks gradasi; sekarang teks solid tinta */
   .text-grad {
-    @apply bg-grad-text bg-clip-text text-transparent;
+    @apply text-fg;
   }
   /* Tabel data standar */
   .tabel {
     @apply w-full text-left text-sm;
   }
   .tabel th {
-    @apply px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted;
+    @apply bg-base-700 px-4 py-2.5 text-xs font-semibold text-muted;
   }
   .tabel td {
     @apply border-t border-line px-4 py-3;
@@ -60,15 +56,24 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cfd3dd;
+  background: #d6d3ce;
   border-radius: 8px;
   border: 3px solid transparent;
   background-clip: content-box;
 }
 
 :focus-visible {
-  outline: 2px solid #3f3f46;
+  outline: 2px solid #f26b1d;
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Struk thermal tetap putih-hitam seperti kertas asli */

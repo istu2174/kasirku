@@ -6,6 +6,7 @@ import { clsx } from "clsx";
 import { Delete } from "lucide-react";
 import { api } from "@/lib/client";
 import { Button, Field, Input } from "@/components/ui";
+import { Logo } from "@/components/AppShell";
 
 const DEMO = [
   { email: "owner@kasirku.id", pass: "owner123", label: "Owner" },
@@ -82,16 +83,15 @@ function FormLogin() {
   }
 
   return (
-    <div className="neu w-full max-w-md p-6 sm:p-8">
-      <div className="mb-6 flex items-center gap-3">
-        <div className="grid h-12 w-12 place-items-center rounded-2xl bg-grad-brand text-2xl shadow-glow">🧾</div>
-        <div>
-          <h1 className="text-grad text-2xl font-extrabold">KasirKu</h1>
-          <p className="text-xs text-muted">POS Kafe · Restoran · Minimarket</p>
-        </div>
+    <div className="w-full max-w-sm">
+      <div className="mb-8 flex items-center gap-2.5">
+        <Logo />
+        <p className="text-[15px] font-bold">KasirKu</p>
       </div>
+      <h1 className="text-[26px] font-bold tracking-tight">Masuk ke kasir</h1>
+      <p className="mb-6 mt-1 text-sm text-muted">Kasir pakai PIN, owner & manager pakai email.</p>
 
-      <div className="neu-in mb-6 grid grid-cols-2 gap-1 p-1">
+      <div className="mb-6 grid grid-cols-2 gap-1 rounded-xl bg-base-600 p-1">
         {(["pin", "email"] as const).map((m) => (
           <button
             key={m}
@@ -100,8 +100,8 @@ function FormLogin() {
               setError(null);
             }}
             className={clsx(
-              "min-h-11 rounded-xl text-sm font-bold transition",
-              mode === m ? "bg-grad-brand text-white shadow-glow" : "text-muted hover:text-fg",
+              "min-h-10 rounded-lg text-sm font-semibold transition",
+              mode === m ? "bg-white text-fg shadow-neu" : "text-muted hover:text-fg",
             )}
           >
             {m === "pin" ? "PIN Kasir" : "Email & Password"}
@@ -128,7 +128,7 @@ function FormLogin() {
           </Button>
           {process.env.NODE_ENV !== "production" && (
           <div className="pt-2">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Akun demo</p>
+            <p className="mb-2 text-xs font-medium text-muted">Akun demo</p>
             <div className="flex flex-wrap gap-2">
               {DEMO.map((d) => (
                 <button
@@ -138,7 +138,7 @@ function FormLogin() {
                     setEmail(d.email);
                     setPassword(d.pass);
                   }}
-                  className="min-h-9 rounded-xl px-3 text-xs font-semibold text-muted shadow-neu-sm hover:text-brand-700"
+                  className="min-h-9 rounded-lg bg-white px-3 text-xs font-semibold text-fg shadow-neu-sm hover:bg-base-600"
                 >
                   {d.label}
                 </button>
@@ -164,11 +164,11 @@ function FormLogin() {
                   setPin("");
                 }}
                 className={clsx(
-                  "min-h-11 rounded-2xl px-4 text-sm font-semibold transition",
-                  userPin === u.id ? "bg-base-800 text-brand-700 shadow-neu-in" : "text-muted shadow-neu-sm",
+                  "min-h-11 rounded-xl px-4 text-sm font-semibold transition",
+                  userPin === u.id ? "bg-brand-50 text-brand-700 ring-1 ring-brand-300" : "bg-white text-fg shadow-neu-sm hover:bg-base-600",
                 )}
               >
-                {u.name} <span className="text-[10px] uppercase opacity-70">{u.role}</span>
+                {u.name} <span className="text-[11px] font-medium capitalize opacity-60">{u.role.toLowerCase()}</span>
               </button>
             ))}
           </div>
@@ -176,20 +176,20 @@ function FormLogin() {
             {Array.from({ length: 6 }).map((_, i) => (
               <span
                 key={i}
-                className={clsx("h-3.5 w-3.5 rounded-full", i < pin.length ? "bg-grad-brand shadow-glow" : "shadow-neu-in-sm")}
+                className={clsx("h-3.5 w-3.5 rounded-full", i < pin.length ? "bg-fg" : "bg-base-500")}
               />
             ))}
           </div>
           <div className="grid grid-cols-3 gap-3">
             {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
-              <button key={d} onClick={() => tekan(d)} className="neu h-16 rounded-2xl text-xl font-bold active:shadow-neu-in">
+              <button key={d} onClick={() => tekan(d)} className="neu h-16 rounded-xl text-xl font-semibold transition hover:bg-base-700 active:bg-base-600">
                 {d}
               </button>
             ))}
             <button onClick={() => setPin("")} className="h-16 rounded-2xl text-sm font-semibold text-muted">
               Hapus
             </button>
-            <button onClick={() => tekan("0")} className="neu h-16 rounded-2xl text-xl font-bold active:shadow-neu-in">
+            <button onClick={() => tekan("0")} className="neu h-16 rounded-xl text-xl font-semibold transition hover:bg-base-700 active:bg-base-600">
               0
             </button>
             <button
@@ -207,7 +207,7 @@ function FormLogin() {
       )}
 
       {error && (
-        <p role="alert" className="mt-4 rounded-2xl bg-rose-500/10 px-4 py-3 text-sm font-semibold text-rose-600">
+        <p role="alert" className="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700 ring-1 ring-rose-200">
           {error}
         </p>
       )}
@@ -217,10 +217,55 @@ function FormLogin() {
 
 export default function LoginPage() {
   return (
-    <main className="grid min-h-screen place-items-center p-4">
-      <Suspense>
-        <FormLogin />
-      </Suspense>
+    <main className="flex min-h-screen bg-white">
+      <section className="flex flex-1 items-center justify-center px-5 py-10 sm:px-10">
+        <Suspense>
+          <FormLogin />
+        </Suspense>
+      </section>
+      <PanelTiket />
     </main>
+  );
+}
+
+/** Panel kanan: contoh tiket order seperti yang dicetak ke dapur & struk. */
+function PanelTiket() {
+  const item = [
+    { n: "Es Kopi Susu", q: 2, h: "Rp36.000" },
+    { n: "Croissant Butter", q: 1, h: "Rp25.000" },
+    { n: "Matcha Latte", q: 1, h: "Rp27.000" },
+  ];
+  return (
+    <aside className="relative m-2 hidden flex-1 flex-col justify-between overflow-hidden rounded-3xl bg-fg p-10 text-white lg:flex">
+      <div>
+        <p className="text-sm font-medium text-white/50">POS untuk kafe, restoran & minimarket</p>
+        <h2 className="mt-3 max-w-md text-[40px] font-bold leading-[1.1] tracking-tight">
+          Order masuk, dapur tahu, struk tercetak.
+        </h2>
+      </div>
+      <div className="mx-auto w-full max-w-xs rounded-2xl bg-white p-5 text-fg shadow-naik">
+        <div className="flex items-center justify-between text-xs text-muted">
+          <span>Meja 7 · Dine-in</span>
+          <span className="font-mono">#A-0142</span>
+        </div>
+        <ul className="mt-4 space-y-2.5 text-sm">
+          {item.map((i) => (
+            <li key={i.n} className="flex items-baseline gap-2">
+              <span className="w-5 font-mono text-xs text-muted">{i.q}×</span>
+              <span className="flex-1">{i.n}</span>
+              <span className="uang font-medium">{i.h}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-4 flex items-baseline justify-between border-t border-dashed border-line pt-4">
+          <span className="text-sm text-muted">Total</span>
+          <span className="uang text-xl font-bold">Rp88.000</span>
+        </div>
+        <div className="mt-4 flex min-h-11 items-center justify-center rounded-xl bg-brand-500 text-sm font-semibold text-white">
+          Bayar QRIS
+        </div>
+      </div>
+      <p className="text-xs text-white/40">Tunai · QRIS · Virtual Account · Kitchen display · Mode offline</p>
+    </aside>
   );
 }

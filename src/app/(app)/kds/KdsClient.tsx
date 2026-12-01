@@ -154,7 +154,7 @@ export default function KdsClient() {
             const daftar = tiket.filter((t) => statusTiket(t) === k.status);
             return (
               <section key={k.status} className="neu-in flex min-h-[50vh] flex-col gap-4 p-3">
-                <h2 className="flex items-center justify-between px-1 text-sm font-bold uppercase tracking-wide text-muted">
+                <h2 className="flex items-center justify-between px-1 text-sm font-semibold text-muted">
                   {k.judul} <Badge tone={k.status === "READY" ? "green" : k.status === "NEW" ? "amber" : "blue"}>{daftar.length}</Badge>
                 </h2>
                 {daftar.length === 0 && <p className="px-1 py-6 text-center text-xs text-muted">Tidak ada tiket</p>}
@@ -167,7 +167,7 @@ export default function KdsClient() {
                     <article key={t.id} className={clsx("neu flex flex-col gap-3 p-4", terlambat && "ring-2 ring-rose-500/60")}>
                       <header className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-grad text-lg font-extrabold">{t.table ? `Meja ${t.table.name}` : TIPE[t.type] ?? t.type}</p>
+                          <p className="text-grad text-lg font-bold">{t.table ? `Meja ${t.table.name}` : TIPE[t.type] ?? t.type}</p>
                           <p className="font-mono text-xs text-muted">{t.orderNo}</p>
                         </div>
                         <span

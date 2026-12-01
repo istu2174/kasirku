@@ -184,7 +184,7 @@ export default function AuditClient() {
                                 { judul: "Sesudah", isi: after },
                               ].map((b) => (
                                 <div key={b.judul}>
-                                  <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">{b.judul}</p>
+                                  <p className="mb-1 text-xs font-medium text-muted">{b.judul}</p>
                                   <pre className="neu-in overflow-x-auto whitespace-pre-wrap break-all p-3 text-xs text-fg">
                                     {b.isi ? JSON.stringify(b.isi, null, 2) : "–"}
                                   </pre>

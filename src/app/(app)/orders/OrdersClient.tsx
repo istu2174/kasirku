@@ -410,7 +410,7 @@ function DetailOrder({
           )}
 
           <section>
-            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Item</h4>
+            <h4 className="mb-2 text-xs font-medium text-muted">Item</h4>
             <ul className="neu-in divide-y divide-black/5 rounded-2xl px-4">
               {order.items.map((i) => (
                 <li key={i.id} className="py-3">
@@ -446,7 +446,7 @@ function DetailOrder({
           </section>
 
           <section>
-            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Pembayaran</h4>
+            <h4 className="mb-2 text-xs font-medium text-muted">Pembayaran</h4>
             {order.payments.length === 0 ? (
               <Empty>Belum ada pembayaran.</Empty>
             ) : (
@@ -477,7 +477,7 @@ function DetailOrder({
 
                     {p.proofUrl && (
                       <div className="mt-3">
-                        <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">Bukti transfer</p>
+                        <p className="mb-1 text-xs font-medium text-muted">Bukti transfer</p>
                         {gambarBukti(p.proofUrl) ? (
                           <a href={p.proofUrl} target="_blank" rel="noreferrer">
                             <img
@@ -534,7 +534,7 @@ function DetailOrder({
 
           {order.receipts.length > 0 && (
             <section>
-              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Struk</h4>
+              <h4 className="mb-2 text-xs font-medium text-muted">Struk</h4>
               <div className="flex flex-wrap gap-2">
                 {order.receipts.map((s) => (
                   <Button
@@ -559,7 +559,7 @@ function DetailOrder({
 
           {strukRefund && (
             <section>
-              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Struk refund terbit</h4>
+              <h4 className="mb-2 text-xs font-medium text-muted">Struk refund terbit</h4>
               <pre className="struk mx-auto w-fit max-w-full overflow-x-auto rounded-xl p-4">{strukRefund}</pre>
             </section>
           )}

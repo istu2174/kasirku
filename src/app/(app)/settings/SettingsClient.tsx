@@ -178,7 +178,7 @@ export default function SettingsClient({ awal, printer }: { awal: Awal; printer:
           </div>
 
           <div className="neu-in p-4">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Contoh transaksi Rp100.000</p>
+            <p className="mb-2 text-xs font-medium text-muted">Contoh transaksi Rp100.000</p>
             {contoh ? (
               <dl className="space-y-1 text-sm">
                 {(

@@ -659,7 +659,7 @@ export default function PosClient({
           </div>
         )}
         {modeDev && (
-          <div className="mb-3 rounded-2xl bg-brand-500/10 px-4 py-2.5 text-xs font-semibold text-brand-700 ring-1 ring-brand-400/25">
+          <div className="mb-3 rounded-xl bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-900 ring-1 ring-amber-200">
             MODE DEMO PEMBAYARAN — QRIS &amp; VA masih simulasi (belum tersambung payment gateway). Jangan terima
             pembayaran asli lewat QR ini.
           </div>
@@ -667,7 +667,7 @@ export default function PosClient({
         {!shiftAktif && (
           <a
             href="/shift"
-            className="mb-3 block rounded-2xl bg-rose-500/10 px-4 py-3 text-sm font-semibold text-rose-600 ring-1 ring-rose-400/20"
+            className="mb-3 block rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700 ring-1 ring-rose-200 transition hover:bg-rose-100"
           >
             Shift belum dibuka — klik untuk buka shift sebelum menerima order.
           </a>
@@ -702,8 +702,8 @@ export default function PosClient({
               key={k.id}
               onClick={() => setKat(k.id)}
               className={clsx(
-                "min-h-11 shrink-0 rounded-2xl px-4 text-sm font-semibold transition",
-                kat === k.id ? "bg-grad-brand text-white shadow-glow" : "bg-base-800 text-muted shadow-neu-sm hover:text-fg",
+                "min-h-11 shrink-0 rounded-full px-5 text-sm font-semibold transition",
+                kat === k.id ? "bg-fg text-white" : "bg-white text-fg/70 shadow-neu-sm hover:text-fg",
               )}
             >
               {k.name}
@@ -716,11 +716,11 @@ export default function PosClient({
             <button
               key={p.id}
               onClick={() => klikProduk(p)}
-              className="neu group flex flex-col items-start gap-1 p-4 text-left transition hover:-translate-y-0.5 active:translate-y-0 active:shadow-neu-in"
+              className="neu group flex flex-col items-start gap-1 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_#d6d3ce,0_8px_20px_-12px_rgba(24,24,27,.25)] active:translate-y-0"
             >
-              <div className="mb-2 grid h-12 w-12 place-items-center rounded-2xl text-2xl shadow-neu-in-sm">{p.imageEmoji}</div>
-              <p className="line-clamp-2 min-h-[2.5em] text-sm font-bold leading-tight text-fg">{p.name}</p>
-              <p className="uang text-sm font-extrabold text-brand-700">{rupiah(p.price)}</p>
+              <div className="mb-2 grid h-12 w-12 place-items-center rounded-xl bg-base-600 text-2xl">{p.imageEmoji}</div>
+              <p className="line-clamp-2 min-h-[2.5em] text-sm font-semibold leading-tight text-fg">{p.name}</p>
+              <p className="uang text-[15px] font-bold text-fg">{rupiah(p.price)}</p>
               {p.trackStock && (
                 <p className={clsx("text-[11px] font-semibold", p.stock <= 5 ? "text-rose-600" : "text-muted")}>
                   stok {p.stock}
@@ -741,7 +741,7 @@ export default function PosClient({
         <div className="neu flex min-h-0 flex-1 flex-col overflow-hidden">
           <div className="flex items-center justify-between border-b border-line px-5 py-4">
             <div>
-              <p className="text-grad text-base font-extrabold">{orderAktif ? orderAktif.orderNo : "Pesanan Baru"}</p>
+              <p className="text-base font-bold">{orderAktif ? orderAktif.orderNo : "Pesanan baru"}</p>
               <p className="text-[11px] text-muted">
                 {kasir} • {shiftAktif ? "Shift terbuka" : "Shift belum dibuka"}
                 {orderAktif && ` • ${orderAktif.status === "CONFIRMED" ? "di dapur" : "tertahan"}`}
@@ -750,7 +750,7 @@ export default function PosClient({
             {baris.length > 0 && (
               <button
                 onClick={resetKasir}
-                className="grid h-11 w-11 place-items-center rounded-2xl text-muted shadow-neu-sm hover:text-rose-600"
+                className="grid h-11 w-11 place-items-center rounded-xl text-muted transition hover:bg-rose-50 hover:text-rose-600"
                 aria-label="Kosongkan keranjang"
               >
                 <Trash2 size={16} />
@@ -760,15 +760,15 @@ export default function PosClient({
 
           {!minimarket && (
             <div className="space-y-3 border-b border-line px-5 py-3">
-              <div className="neu-in grid grid-cols-2 gap-1 p-1">
+              <div className="grid grid-cols-2 gap-1 rounded-xl bg-base-600 p-1">
                 {(["DINE_IN", "TAKEAWAY"] as const).map((t) => (
                   <button
                     key={t}
                     disabled={Boolean(orderAktif)}
                     onClick={() => setTipe(t)}
                     className={clsx(
-                      "min-h-10 rounded-xl text-xs font-bold transition disabled:cursor-not-allowed",
-                      tipe === t ? "bg-grad-brand text-white" : "text-muted",
+                      "min-h-10 rounded-lg text-sm font-semibold transition disabled:cursor-not-allowed",
+                      tipe === t ? "bg-white text-fg shadow-neu" : "text-muted hover:text-fg",
                     )}
                   >
                     {LABEL_TIPE[t]}
@@ -796,11 +796,11 @@ export default function PosClient({
           <div className="flex-1 space-y-2 overflow-y-auto px-3 py-3">
             {!baris.length && <p className="px-3 py-10 text-center text-sm text-muted">Belum ada item. Pilih produk.</p>}
             {baris.map((b) => (
-              <div key={b.key} className="rounded-2xl px-3 py-2.5 hover:bg-black/[0.03]">
+              <div key={b.key} className="rounded-xl px-3 py-2.5 hover:bg-base-700">
                 <div className="flex items-start gap-3">
                   <span className="mt-0.5 text-xl">{b.emoji}</span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold">{b.name}</p>
+                    <p className="truncate text-sm font-semibold">{b.name}</p>
                     {b.modifiers.length > 0 && (
                       <p className="truncate text-[11px] text-muted">{b.modifiers.map((m) => m.name).join(", ")}</p>
                     )}
@@ -810,7 +810,7 @@ export default function PosClient({
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => ubahQty(b.key, -1)}
-                      className="grid h-11 w-11 place-items-center rounded-xl shadow-neu-sm active:shadow-neu-in-sm"
+                      className="grid h-11 w-11 place-items-center rounded-xl bg-white shadow-neu-sm transition hover:bg-base-600"
                       aria-label={`Kurangi ${b.name}`}
                     >
                       <Minus size={14} />
@@ -818,7 +818,7 @@ export default function PosClient({
                     <span className="uang w-6 text-center text-sm font-bold">{b.qty}</span>
                     <button
                       onClick={() => ubahQty(b.key, 1)}
-                      className="grid h-11 w-11 place-items-center rounded-xl shadow-neu-sm active:shadow-neu-in-sm"
+                      className="grid h-11 w-11 place-items-center rounded-xl bg-white shadow-neu-sm transition hover:bg-base-600"
                       aria-label={`Tambah ${b.name}`}
                     >
                       <Plus size={14} />
@@ -865,7 +865,7 @@ export default function PosClient({
               {total.rounding !== 0 && <Baris2 label="Pembulatan" nilai={total.rounding} />}
               <div className="flex items-end justify-between border-t border-dashed border-black/10 pt-2">
                 <span className="text-sm font-bold">Total</span>
-                <span className="uang text-grad text-2xl font-extrabold">{rupiah(total.grandTotal)}</span>
+                <span className="uang text-2xl font-bold tracking-tight">{rupiah(total.grandTotal)}</span>
               </div>
               {mejaTerpilih && tipe === "DINE_IN" && <p className="text-right text-xs text-muted">Meja {mejaTerpilih.name}</p>}
             </div>
@@ -885,6 +885,7 @@ export default function PosClient({
               )}
               <Button
                 size="lg"
+                variant="success"
                 className="col-span-2"
                 onClick={() => bukaBayar("CASH")}
                 disabled={loading || !baris.length}
@@ -952,8 +953,8 @@ export default function PosClient({
         {tagihan && (
           <div className="space-y-4">
             <div className="neu-in px-4 py-4 text-center">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Total tagihan</p>
-              <p className="uang text-grad text-4xl font-extrabold">{rupiah(tagihan.grandTotal)}</p>
+              <p className="text-xs font-medium text-muted">Total tagihan</p>
+              <p className="uang text-4xl font-bold tracking-tight">{rupiah(tagihan.grandTotal)}</p>
               <p className="text-[11px] text-muted">{tagihan.order?.orderNo ?? "Order offline"}</p>
             </div>
 
@@ -998,7 +999,7 @@ export default function PosClient({
                   step={1000}
                   value={uang || ""}
                   onChange={(e) => setUang(Math.max(0, Math.floor(Number(e.target.value))))}
-                  className="uang text-right text-2xl font-extrabold"
+                  className="uang text-right text-2xl font-bold"
                 />
                 <div
                   className={clsx(
@@ -1029,8 +1030,8 @@ export default function PosClient({
                   </p>
                 ) : (
                   <div className="neu-in space-y-1 p-4 text-center">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-muted">Transfer ke {rekening.bankName}</p>
-                    <p className="uang text-2xl font-extrabold tracking-wider">{rekening.bankAccountNo}</p>
+                    <p className="text-xs font-medium text-muted">Transfer ke {rekening.bankName}</p>
+                    <p className="uang text-2xl font-bold tracking-wider">{rekening.bankAccountNo}</p>
                     <p className="text-sm text-muted">a.n. {rekening.bankAccountName}</p>
                     <button
                       onClick={() => void navigator.clipboard?.writeText(rekening.bankAccountNo.replace(/\D/g, ""))}
@@ -1112,7 +1113,7 @@ export default function PosClient({
                     {charge.vaNumber && (
                       <div className="neu-in py-3">
                         <p className="text-xs text-muted">Nomor Virtual Account</p>
-                        <p className="uang text-2xl font-extrabold tracking-wider">{charge.vaNumber}</p>
+                        <p className="uang text-2xl font-bold tracking-wider">{charge.vaNumber}</p>
                       </div>
                     )}
                     <p className="text-sm text-muted">
@@ -1240,7 +1241,7 @@ function PilihanGrup({
 }) {
   return (
     <div>
-      <p className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">
+      <p className="mb-2 text-xs font-medium text-muted">
         {judul} {wajib && <span className="text-rose-600">*</span>}
         {maks && maks > 1 && <span className="normal-case"> (maks {maks})</span>}
       </p>
@@ -1254,8 +1255,8 @@ function Chip({ aktif, onClick, children }: { aktif: boolean; onClick: () => voi
     <button
       onClick={onClick}
       className={clsx(
-        "min-h-11 rounded-2xl px-4 text-sm font-semibold transition",
-        aktif ? "bg-grad-brand text-white shadow-glow" : "bg-base-800 text-muted shadow-neu-sm hover:text-fg",
+        "min-h-11 rounded-xl px-4 text-sm font-semibold transition",
+        aktif ? "bg-fg text-white" : "bg-white text-fg/70 shadow-neu-sm hover:text-fg",
       )}
     >
       {children}

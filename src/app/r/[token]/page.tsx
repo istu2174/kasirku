@@ -20,7 +20,7 @@ export default async function StrukDigitalPage({ params }: { params: Promise<{ t
       <main className="grid min-h-screen place-items-center p-4">
         <div className="neu max-w-sm p-8 text-center">
           <Receipt className="mx-auto mb-3 text-brand-700" size={36} aria-hidden />
-          <h1 className="text-grad text-xl font-extrabold">
+          <h1 className="text-grad text-xl font-bold">
             {receipt ? "Struk sudah kedaluwarsa" : "Struk tidak ditemukan"}
           </h1>
           <p className="mt-2 text-sm text-muted">
@@ -38,8 +38,8 @@ export default async function StrukDigitalPage({ params }: { params: Promise<{ t
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center gap-5 px-4 py-8">
       <div className="text-center">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted">Struk digital</p>
-        <h1 className="text-grad text-2xl font-extrabold">{payload.outlet.name}</h1>
+        <p className="text-xs font-medium text-muted">Struk digital</p>
+        <h1 className="text-grad text-2xl font-bold">{payload.outlet.name}</h1>
         <p className="mt-1 text-sm text-muted">
           {receipt.receiptNo} · {tanggalWaktu(receipt.issuedAt)}
         </p>

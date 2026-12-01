@@ -217,7 +217,7 @@ export default function ShiftClient() {
       )}
 
       <div className="no-print">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-muted">Riwayat shift</h2>
+        <h2 className="mb-3 text-sm font-semibold text-muted">Riwayat shift</h2>
         {data && data.riwayat.length === 0 ? (
           <Empty>Belum ada shift yang ditutup.</Empty>
         ) : (
@@ -313,7 +313,7 @@ export default function ShiftClient() {
                   <span className="font-bold text-fg">Selisih</span>
                   <span
                     className={clsx(
-                      "uang font-extrabold",
+                      "uang font-bold",
                       selisih === null ? "text-muted" : selisih < 0 ? "text-rose-600" : selisih > 0 ? "text-amber-700" : "text-emerald-700",
                     )}
                   >
@@ -342,7 +342,7 @@ export default function ShiftClient() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted">Selisih</span>
-                  <span className={clsx("uang font-extrabold", (selisih ?? 0) < 0 ? "text-rose-600" : "text-fg")}>
+                  <span className={clsx("uang font-bold", (selisih ?? 0) < 0 ? "text-rose-600" : "text-fg")}>
                     {uang(selisih ?? 0)}
                   </span>
                 </div>

@@ -19,10 +19,10 @@ type Meja = {
 };
 
 const INFO: Record<StatusMeja, { label: string; tone: "green" | "red" | "blue" | "amber"; ring: string }> = {
-  KOSONG: { label: "Kosong", tone: "green", ring: "ring-emerald-400/40" },
-  TERISI: { label: "Terisi", tone: "red", ring: "ring-rose-400/50" },
-  RESERVASI: { label: "Reservasi", tone: "blue", ring: "ring-brand-400/50" },
-  PERLU_DIBERSIHKAN: { label: "Perlu dibersihkan", tone: "amber", ring: "ring-amber-400/50" },
+  KOSONG: { label: "Kosong", tone: "green", ring: "" },
+  TERISI: { label: "Terisi", tone: "red", ring: "ring-2 ring-rose-400/50" },
+  RESERVASI: { label: "Reservasi", tone: "blue", ring: "ring-2 ring-sky-400/50" },
+  PERLU_DIBERSIHKAN: { label: "Perlu dibersihkan", tone: "amber", ring: "ring-2 ring-amber-400/50" },
 };
 
 const kelasLinkUtama =
@@ -102,17 +102,17 @@ export default function TablesClient() {
         <div className="space-y-8">
           {perArea.map(([area, daftar]) => (
             <section key={area}>
-              <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-muted">{area}</h2>
+              <h2 className="mb-3 text-sm font-semibold text-muted">{area}</h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {daftar.map((t) => {
                   const info = INFO[t.status] ?? INFO.KOSONG;
                   const order = t.orders[0];
                   const proses = sibuk === t.id;
                   return (
-                    <div key={t.id} className={clsx("neu flex flex-col gap-3 p-4 ring-2", info.ring)}>
+                    <div key={t.id} className={clsx("neu flex flex-col gap-3 p-4", info.ring)}>
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-grad text-xl font-extrabold">{t.name}</p>
+                          <p className="text-grad text-xl font-bold">{t.name}</p>
                           <p className="mt-0.5 flex items-center gap-1 text-xs text-muted">
                             <Users size={12} /> {t.capacity} kursi
                           </p>
