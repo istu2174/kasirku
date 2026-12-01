@@ -243,7 +243,7 @@ function PanelTiket() {
           Order masuk, dapur tahu, struk tercetak.
         </h2>
       </div>
-      <div className="mx-auto w-full max-w-xs rounded-2xl bg-white p-5 text-fg shadow-naik">
+      <div className="w-full max-w-xs rounded-2xl bg-white p-5 text-fg shadow-naik">
         <div className="flex items-center justify-between text-xs text-muted">
           <span>Meja 7 · Dine-in</span>
           <span className="font-mono">#A-0142</span>
